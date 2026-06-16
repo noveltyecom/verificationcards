@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Support — VERIFICATION CARDS">
+  <title>Support — VERIFICATION CARDS</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="assets/logo.svg" alt="VERIFICATION CARDS">
+        <span>VERIFICATION CARDS</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" data-i18n="nav_home">Accueil</a></li>
+          <li><a href="support.html" class="active" data-i18n="nav_support">Support</a></li>
+          <li><a href="help.html" data-i18n="nav_help">Aide</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switcher">
+        <button class="lang-btn" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="it">IT</button>
+        <button class="lang-btn" data-lang="de">DE</button>
+        <button class="lang-btn" data-lang="es">ES</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1 data-i18n="support_title">Centre de support</h1>
+        <p data-i18n="support_subtitle">Notre équipe est disponible pour vous aider</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="support-cards">
+          <div class="support-card">
+            <div class="support-card-icon">✉️</div>
+            <h3 data-i18n="support_email_label">E-mail</h3>
+            <a id="support-email-link" href="mailto:francleroche22@gmail.com">francleroche22@gmail.com</a>
+            <p data-i18n="support_hours">Disponible 7j/7, de 8h à 22h (GMT)</p>
+          </div>
+          <div class="support-card">
+            <div class="support-card-icon">📞</div>
+            <h3 data-i18n="support_phone_label">Téléphone</h3>
+            <a id="support-phone-link" href="tel:+447520663750">+447520663750</a>
+            <p data-i18n="support_hours">Disponible 7j/7, de 8h à 22h (GMT)</p>
+          </div>
+          <div class="support-card">
+            <div class="support-card-icon">📍</div>
+            <h3 data-i18n="footer_address">Siège social</h3>
+            <p id="support-address">
+              71-75 Shelton Street<br>
+              Covent Garden<br>
+              London, WC2H 9JQ<br>
+              United Kingdom
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-form-panel">
+          <h2 data-i18n="contact_form_title">Envoyez-nous un message</h2>
+          <form id="contact-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="contact-name" data-i18n="contact_name">Nom complet</label>
+                <input type="text" id="contact-name" name="name" required>
+              </div>
+              <div class="form-group">
+                <label for="contact-email" data-i18n="field_email">Adresse e-mail</label>
+                <input type="email" id="contact-email" name="email" required>
+              </div>
+              <div class="form-group">
+                <label for="contact-subject" data-i18n="contact_subject">Sujet</label>
+                <input type="text" id="contact-subject" name="subject" required>
+              </div>
+              <div class="form-group">
+                <label for="contact-message" data-i18n="contact_message">Message</label>
+                <textarea id="contact-message" name="message" rows="5" required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary" data-i18n="contact_send">Envoyer le message</button>
+            <p id="contact-status" class="contact-status hidden"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <div class="container"></div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("support-email-link").href = "mailto:" + SITE_CONFIG.supportEmail;
+      document.getElementById("support-email-link").textContent = SITE_CONFIG.supportEmail;
+      document.getElementById("support-phone-link").href = "tel:" + SITE_CONFIG.supportPhone.replace(/\s/g, "");
+      document.getElementById("support-phone-link").textContent = SITE_CONFIG.supportPhone;
+      const a = SITE_CONFIG.address;
+      document.getElementById("support-address").innerHTML =
+        `${a.line1}<br>${a.line2}<br>${a.city}, ${a.postcode}<br>${a.country}`;
+    });
+  </script>
+</body>
+</html>

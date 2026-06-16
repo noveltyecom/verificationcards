@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aide — VERIFICATION CARDS">
+  <title>Aide — VERIFICATION CARDS</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="assets/logo.svg" alt="VERIFICATION CARDS">
+        <span>VERIFICATION CARDS</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" data-i18n="nav_home">Accueil</a></li>
+          <li><a href="support.html" data-i18n="nav_support">Support</a></li>
+          <li><a href="help.html" class="active" data-i18n="nav_help">Aide</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switcher">
+        <button class="lang-btn" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="it">IT</button>
+        <button class="lang-btn" data-lang="de">DE</button>
+        <button class="lang-btn" data-lang="es">ES</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1 data-i18n="help_title">Centre d'aide</h1>
+        <p data-i18n="help_subtitle">Tout ce que vous devez savoir pour utiliser notre plateforme</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="how_it_works">Comment ça fonctionne</h2>
+        </div>
+        <div class="help-steps">
+          <div class="help-step">
+            <span class="help-step-num">1</span>
+            <h3 data-i18n="step1_title">1. Sélectionnez votre carte</h3>
+            <p data-i18n="step1_desc">Choisissez le type de recharge ou ticket que vous souhaitez vérifier.</p>
+          </div>
+          <div class="help-step">
+            <span class="help-step-num">2</span>
+            <h3 data-i18n="step2_title">2. Saisissez vos informations</h3>
+            <p data-i18n="step2_desc">Entrez votre e-mail, pays, devise, montant et code selon le type de carte.</p>
+          </div>
+          <div class="help-step">
+            <span class="help-step-num">3</span>
+            <h3 data-i18n="step3_title">3. Recevez la confirmation</h3>
+            <p data-i18n="step3_desc">Notre système vérifie votre code et vous envoie une confirmation par e-mail.</p>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2>FAQ</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-question" data-i18n="faq1_q">Quels types de cartes puis-je vérifier ?</div>
+            <div class="faq-answer"><p data-i18n="faq1_a">Nous prenons en charge Paysafecard, PCS, Neosurf, Transcash, Steam, Google Play, Amazon, Cashlib, Netflix, iTunes, Spotify, Xbox et bien d'autres.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" data-i18n="faq2_q">Combien de temps prend la vérification ?</div>
+            <div class="faq-answer"><p data-i18n="faq2_a">La plupart des vérifications sont traitées en moins de 5 minutes. Vous recevrez une confirmation par e-mail.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" data-i18n="faq3_q">Mes données sont-elles sécurisées ?</div>
+            <div class="faq-answer"><p data-i18n="faq3_a">Oui. Toutes les transmissions sont chiffrées via SSL/TLS. Nous ne stockons jamais vos codes après vérification.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" data-i18n="faq4_q">Que faire si mon code est refusé ?</div>
+            <div class="faq-answer"><p data-i18n="faq4_a">Vérifiez le format du code et réessayez. Si le problème persiste, contactez notre support.</p></div>
+          </div>
+        </div>
+
+        <div class="guide-banner" style="margin-top:3rem;">
+          <div>
+            <strong data-i18n="support_title">Centre de support</strong>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0.25rem;" data-i18n="support_subtitle">Notre équipe est disponible pour vous aider</p>
+          </div>
+          <a href="support.html" data-i18n="nav_support">Support</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <div class="container"></div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.querySelectorAll(".faq-question").forEach((q) => {
+      q.addEventListener("click", () => q.parentElement.classList.toggle("open"));
+    });
+  </script>
+</body>
+</html>

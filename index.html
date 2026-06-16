@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VERIFICATION CARDS — Vérification sécurisée de cartes cadeaux et recharges prépayées">
+  <title>VERIFICATION CARDS</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="assets/logo.svg" alt="VERIFICATION CARDS">
+        <span>VERIFICATION CARDS</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="active" data-i18n="nav_home">Accueil</a></li>
+          <li><a href="support.html" data-i18n="nav_support">Support</a></li>
+          <li><a href="help.html" data-i18n="nav_help">Aide</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switcher">
+        <button class="lang-btn" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="it">IT</button>
+        <button class="lang-btn" data-lang="de">DE</button>
+        <button class="lang-btn" data-lang="es">ES</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1 data-i18n="hero_title">Vérification sécurisée de cartes cadeaux</h1>
+          <p data-i18n="hero_subtitle">Vérifiez instantanément vos recharges et tickets prépayés. Rapide, sécurisé et fiable.</p>
+          <div class="hero-badges">
+            <span class="badge"><span class="badge-icon">⚡</span><span data-i18n="badge_instant">Vérification instantanée</span></span>
+            <span class="badge"><span class="badge-icon">🔒</span><span data-i18n="badge_secure">Paiement sécurisé</span></span>
+            <span class="badge"><span class="badge-icon">✓</span><span data-i18n="badge_trusted">Vendeur de confiance</span></span>
+          </div>
+          <a href="#verification-section" class="btn-primary" style="width:auto;display:inline-flex;" data-i18n="hero_cta">Commencer la vérification</a>
+          <div id="trust-badge" class="trust-badge"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cards-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="select_card">Sélectionnez votre type de recharge</h2>
+          <p data-i18n="select_card_hint">Choisissez la carte correspondant à votre ticket ou recharge</p>
+        </div>
+        <div id="card-grid" class="card-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="verification-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="form_title">Informations de vérification</h2>
+        </div>
+        <div class="verification-layout">
+          <div id="verification-form-container" class="form-panel"></div>
+          <div>
+            <div class="section-header" style="text-align:left;margin-bottom:1.5rem;">
+              <h2 data-i18n="how_it_works">Comment ça fonctionne</h2>
+            </div>
+            <div class="steps-grid">
+              <div class="step-card">
+                <div class="step-number">1</div>
+                <h3 data-i18n="step1_title">1. Sélectionnez votre carte</h3>
+                <p data-i18n="step1_desc">Choisissez le type de recharge ou ticket que vous souhaitez vérifier.</p>
+              </div>
+              <div class="step-card">
+                <div class="step-number">2</div>
+                <h3 data-i18n="step2_title">2. Saisissez vos informations</h3>
+                <p data-i18n="step2_desc">Entrez votre e-mail, pays, devise, montant et code selon le type de carte.</p>
+              </div>
+              <div class="step-card">
+                <div class="step-number">3</div>
+                <h3 data-i18n="step3_title">3. Recevez la confirmation</h3>
+                <p data-i18n="step3_desc">Notre système vérifie votre code et vous envoie une confirmation par e-mail.</p>
+              </div>
+            </div>
+            <div class="guide-banner">
+              <div>
+                <strong data-i18n="guide_title">Guide rapide</strong>
+                <p data-i18n="guide_text" style="color:var(--text-muted);font-size:0.9rem;margin-top:0.25rem;">Nouveau sur notre plateforme ? Consultez notre guide pas à pas.</p>
+              </div>
+              <a href="help.html" data-i18n="guide_link">Voir le guide complet</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section">
+      <div class="container about-content">
+        <h2 data-i18n="about_title">Pourquoi VERIFICATION CARDS ?</h2>
+        <p data-i18n="about_text">Depuis 2018, nous aidons des milliers de clients à vérifier leurs cartes cadeaux et recharges prépayées en toute sécurité.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="reviews_title">Avis de nos clients</h2>
+          <p data-i18n="reviews_subtitle">Des milliers d'utilisateurs nous font confiance chaque jour</p>
+        </div>
+        <div id="reviews-grid" class="reviews-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <div class="container"></div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
