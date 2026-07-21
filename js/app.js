@@ -1,8 +1,32 @@
 let currentLang = localStorage.getItem("vc_lang") || "fr";
+let currentTheme = localStorage.getItem("vc_theme") || "dark";
 let selectedCard = null;
 
 function t(key) {
   return TRANSLATIONS[currentLang]?.[key] || TRANSLATIONS.en[key] || key;
+}
+
+function setTheme(theme) {
+  if (!["dark", "light"].includes(theme)) return;
+  currentTheme = theme;
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("vc_theme", theme);
+  updateThemeButton();
+}
+
+function toggleTheme() {
+  setTheme(currentTheme === "dark" ? "light" : "dark");
+}
+
+function updateThemeButton() {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const isDark = currentTheme === "dark";
+  btn.setAttribute("aria-label", t(isDark ? "theme_switch_light" : "theme_switch_dark"));
+  btn.setAttribute("title", t(isDark ? "theme_switch_light" : "theme_switch_dark"));
+  btn.innerHTML = isDark
+    ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`
+    : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
 }
 
 function setLanguage(lang) {
@@ -33,6 +57,7 @@ function applyTranslations() {
   document.title = `${SITE_CONFIG.siteName} — ${t("hero_title")}`;
   renderReviews();
   renderTrustBadge();
+  updateThemeButton();
 }
 
 function renderTrustBadge() {
@@ -84,7 +109,7 @@ function renderCardGrid() {
     (card) => `
     <button type="button" class="card-item ${selectedCard?.id === card.id ? "selected" : ""}" data-card-id="${card.id}" style="--card-color: ${card.color}">
       <div class="card-item-img" style="background: linear-gradient(135deg, ${card.color}22, ${card.color}44)">
-        <img src="${card.image}" alt="${t(card.nameKey)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img class="${card.imageClass || ""}" src="${card.image}" alt="${t(card.nameKey)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <span class="card-fallback" style="display:none;color:${card.color}">${t(card.nameKey).charAt(0)}</span>
       </div>
       <span class="card-item-name">${t(card.nameKey)}</span>
@@ -151,7 +176,7 @@ function renderVerificationForm(card) {
 
   container.innerHTML = `
     <div class="form-card-header" style="--card-color: ${card.color}">
-      <img src="${card.image}" alt="" onerror="this.style.display='none'">
+      <img class="${card.imageClass || ""}" src="${card.image}" alt="" onerror="this.style.display='none'">
       <div>
         <h3>${t(card.nameKey)}</h3>
         <p data-i18n="form_subtitle">${t("form_subtitle")}</p>
@@ -396,11 +421,14 @@ function initNav() {
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
   });
+  const themeBtn = document.getElementById("theme-toggle");
+  if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
   const contactForm = document.getElementById("contact-form");
   if (contactForm) contactForm.addEventListener("submit", handleContactSubmit);
 }
 
 function init() {
+  setTheme(currentTheme);
   initNav();
   initFooter();
   setLanguage(currentLang);

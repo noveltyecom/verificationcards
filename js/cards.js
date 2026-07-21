@@ -2,7 +2,8 @@ const CARD_TYPES = [
   {
     id: "paysafecard",
     nameKey: "card_paysafecard",
-    image: "https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@v9/icons/paysafe.svg",
+    image: "assets/brands/paysafecard.svg",
+    imageClass: "brand-logo",
     color: "#0033a0",
     fields: ["email", "country", "currency", "amount", "code"],
     codeLabelKey: "field_pin_16",
@@ -12,7 +13,8 @@ const CARD_TYPES = [
   {
     id: "pcs",
     nameKey: "card_pcs",
-    image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=200&h=120&fit=crop",
+    image: "assets/brands/pcs.svg",
+    imageClass: "brand-logo",
     color: "#e30613",
     fields: ["email", "country", "currency", "amount", "code"],
     codeLabelKey: "field_pcs_code",
@@ -22,7 +24,8 @@ const CARD_TYPES = [
   {
     id: "neosurf",
     nameKey: "card_neosurf",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=200&h=120&fit=crop",
+    image: "assets/brands/neosurf.svg",
+    imageClass: "brand-logo",
     color: "#f7941d",
     fields: ["email", "country", "currency", "amount", "code"],
     codeLabelKey: "field_neosurf_pin",
@@ -32,7 +35,8 @@ const CARD_TYPES = [
   {
     id: "transcash",
     nameKey: "card_transcash",
-    image: "https://images.unsplash.com/photo-1563986768608-018c6647a4a0?w=200&h=120&fit=crop",
+    image: "assets/brands/transcash.svg",
+    imageClass: "brand-logo",
     color: "#00a651",
     fields: ["email", "country", "currency", "amount", "serial", "code"],
     codeLabelKey: "field_transcash_code",
@@ -73,7 +77,8 @@ const CARD_TYPES = [
   {
     id: "cashlib",
     nameKey: "card_cashlib",
-    image: "https://images.unsplash.com/photo-1601597111158-2fceff292cdc?w=200&h=120&fit=crop",
+    image: "assets/brands/cashlib.svg",
+    imageClass: "brand-logo",
     color: "#6c2eb9",
     fields: ["email", "country", "currency", "amount", "code"],
     codeLabelKey: "field_cashlib_voucher",
@@ -126,11 +131,13 @@ const CURRENCIES = ["EUR", "USD", "GBP", "CHF", "CAD", "AUD"];
 
 const COUNTRIES = [
   { code: "GB", nameKey: "country_gb" },
+  { code: "IE", nameKey: "country_ie" },
+  { code: "SC", nameKey: "country_sc" },
+  { code: "BE", nameKey: "country_be" },
   { code: "FR", nameKey: "country_fr" },
   { code: "DE", nameKey: "country_de" },
   { code: "IT", nameKey: "country_it" },
   { code: "ES", nameKey: "country_es" },
-  { code: "BE", nameKey: "country_be" },
   { code: "NL", nameKey: "country_nl" },
   { code: "CH", nameKey: "country_ch" },
   { code: "AT", nameKey: "country_at" },

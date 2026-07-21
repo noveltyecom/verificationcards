@@ -1,4 +1,5 @@
-:root {
+:root,
+[data-theme="dark"] {
   --primary: #4f46e5;
   --primary-dark: #3730a3;
   --primary-light: #818cf8;
@@ -14,7 +15,28 @@
   --gold: #fbbf24;
   --radius: 14px;
   --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --header-bg: rgba(15, 17, 23, 0.92);
+  --hero-glow-1: rgba(79, 70, 229, 0.25);
+  --hero-glow-2: rgba(124, 58, 237, 0.15);
+  --input-bg: #0f1117;
+  --logo-text: #f1f5f9;
   --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+[data-theme="light"] {
+  --bg: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-elevated: #f8fafc;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+  --header-bg: rgba(255, 255, 255, 0.94);
+  --hero-glow-1: rgba(79, 70, 229, 0.1);
+  --hero-glow-2: rgba(124, 58, 237, 0.08);
+  --input-bg: #ffffff;
+  --logo-text: #0f172a;
+  --primary-light: #4338ca;
 }
 
 *,
@@ -62,7 +84,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(15, 17, 23, 0.92);
+  background: var(--header-bg);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -78,16 +100,44 @@ img {
 .logo {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  color: var(--text);
+  gap: 0.75rem;
+  color: var(--logo-text);
   font-weight: 700;
   font-size: 1.05rem;
   letter-spacing: 0.03em;
 }
 
 .logo img {
+  width: 42px;
+  height: 42px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.2));
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 38px;
   height: 38px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+  border-color: var(--primary-light);
+  background: var(--bg-elevated);
 }
 
 .nav-links {
@@ -142,8 +192,8 @@ img {
 .hero {
   padding: 4rem 0 3rem;
   background:
-    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(79, 70, 229, 0.25), transparent),
-    radial-gradient(ellipse 50% 40% at 90% 20%, rgba(124, 58, 237, 0.15), transparent);
+    radial-gradient(ellipse 80% 60% at 50% -10%, var(--hero-glow-1), transparent),
+    radial-gradient(ellipse 50% 40% at 90% 20%, var(--hero-glow-2), transparent);
 }
 
 .hero-content {
@@ -157,7 +207,7 @@ img {
   font-weight: 800;
   line-height: 1.15;
   margin-bottom: 1rem;
-  background: linear-gradient(135deg, #fff 30%, var(--primary-light));
+  background: linear-gradient(135deg, var(--text) 30%, var(--primary-light));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -321,6 +371,13 @@ img {
   object-fit: contain;
 }
 
+.card-item-img img.brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
 .card-fallback {
   width: 48px;
   height: 48px;
@@ -378,6 +435,17 @@ img {
   padding: 4px;
 }
 
+.form-card-header img.brand-logo {
+  width: auto;
+  min-width: 88px;
+  max-width: 130px;
+  height: 40px;
+  object-fit: contain;
+  background: transparent;
+  padding: 0;
+  border-radius: 6px;
+}
+
 .form-card-header h3 {
   font-size: 1.15rem;
 }
@@ -409,7 +477,7 @@ img {
 .form-group select,
 .form-group textarea {
   width: 100%;
-  background: var(--bg);
+  background: var(--input-bg);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 0.75rem 1rem;
@@ -640,7 +708,7 @@ img {
 .page-hero {
   padding: 3rem 0 2rem;
   text-align: center;
-  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(79, 70, 229, 0.2), transparent);
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, var(--hero-glow-1), transparent);
 }
 
 .page-hero h1 {
@@ -879,9 +947,14 @@ img {
     flex-wrap: wrap;
   }
 
-  .lang-switcher {
+  .header-controls {
     order: 3;
     width: 100%;
+    justify-content: center;
+  }
+
+  .lang-switcher {
+    flex: 1;
     justify-content: center;
   }
 

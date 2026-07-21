@@ -6,6 +6,7 @@
   <meta name="description" content="Support — VERIFICATION CARDS">
   <title>Support — VERIFICATION CARDS</title>
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <script>!function(){var t=localStorage.getItem("vc_theme")||"dark";document.documentElement.setAttribute("data-theme",t)}();</script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -22,12 +23,15 @@
           <li><a href="help.html" data-i18n="nav_help">Aide</a></li>
         </ul>
       </nav>
-      <div class="lang-switcher">
-        <button class="lang-btn" data-lang="fr">FR</button>
-        <button class="lang-btn" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="it">IT</button>
-        <button class="lang-btn" data-lang="de">DE</button>
-        <button class="lang-btn" data-lang="es">ES</button>
+      <div class="header-controls">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Changer le thème"></button>
+        <div class="lang-switcher">
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="it">IT</button>
+          <button class="lang-btn" data-lang="de">DE</button>
+          <button class="lang-btn" data-lang="es">ES</button>
+        </div>
       </div>
     </div>
   </header>
